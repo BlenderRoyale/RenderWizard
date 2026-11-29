@@ -23,21 +23,20 @@ You'll need **Blender 4.5 or later**, a Render Network account, and a [Render Ne
 > [!WARNING]
 > This add-on is in beta. Always run a test frame. Check the lighting, textures, and output before committing credits to a full render. Keep API keys out of screenshots, logs, and issue reports.
 
-## Repository files
+## Inside the add-on
 
-This repository hosts the GitHub Pages site, documentation, and installable release. The extension's Python modules are inside the ZIP.
+The [installable ZIP](downloads/b3d_wizard-0.1.8.zip) contains these files at its root.
 
-| File or folder | What it contains |
+| File | What it does |
 | --- | --- |
-| [`index.html`](index.html) | Download page, quick start, and tutorial section |
-| [`user-guide.html`](user-guide.html) | Full web guide for installation, rendering, and troubleshooting |
-| [`styles.css`](styles.css) | Shared styles, responsive layouts, and hero animation |
-| [`assets/`](assets/) | Website logos and artwork |
-| [`downloads/`](downloads/) | Installable Blender extension ZIP |
-| [`docs/`](docs/) | Markdown user and developer guides |
-| [`.nojekyll`](.nojekyll) | Serves the static site directly from the repository root |
+| `blender_manifest.toml` | Declares the extension name, version, minimum Blender version, license, and permissions. |
+| `__init__.py` | Registers the Blender sidebar and preferences, creates disposable scene snapshots, and builds render requests. |
+| `runtime.py` | Coordinates background workers, tracks progress, and updates Blender’s interface on the main thread. |
+| `worker.py` | Handles Render Network API requests, retains scene ZIPs, uploads scenes, tracks jobs, and downloads approved frames. |
+| `pack_scene.py` | Stages supported external assets, checks paths by reopening the staged scene, and builds the render package. |
+| `credentials.py` | Manages API key storage, including encrypted storage for installed copies on Windows and session-only storage where persistent storage is unavailable. |
 
-The extension archive contains the Blender manifest and sidebar, the background worker and scene packer, and credential storage. See the [developer guide](docs/DEVELOPER_GUIDE.md) for the module map and development workflow.
+See the [developer guide](docs/DEVELOPER_GUIDE.md) for how the modules work together and how to run the add-on from a source checkout.
 
 ## Feedback and license
 
