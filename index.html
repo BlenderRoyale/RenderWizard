@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f3ee">
   <meta name="description" content="Download Render Network Wizard for Blender and go from installing the add-on to downloading your first rendered frame.">
   <title>Render Network Wizard for Blender</title>
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=25">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -83,7 +83,7 @@
         <li>
           <h3><span aria-hidden="true">01</span> Set up your Render Network API key</h3>
           <p>Create an access token, save it in Blender, and confirm the Wizard is connected. For written instructions on creating a token, see the <a href="https://know.rendernetwork.com/getting-started/using-the-render-network-manager-app-and-render-network-api/render-network-api-access">Render Network API access guide</a>.</p>
-          <div class="tutorial-media"><button class="tutorial-play" type="button" aria-label="Play the Render Network API key tutorial" hidden><span aria-hidden="true"></span></button><template id="api-video"><iframe src="https://www.youtube-nocookie.com/embed/AFLMGd9XcCs?autoplay=1" title="Set up your Render Network API key in Blender" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen" allowfullscreen></iframe></template><a href="https://youtu.be/AFLMGd9XcCs" aria-label="Watch on YouTube: Set up your Render Network API key in Blender">Watch on YouTube</a></div>
+          <div class="tutorial-media"><iframe src="https://www.youtube-nocookie.com/embed/AFLMGd9XcCs" title="Set up your Render Network API key in Blender" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href="https://youtu.be/AFLMGd9XcCs" aria-label="Watch on YouTube: Set up your Render Network API key in Blender">Watch on YouTube</a></div>
         </li>
         <li>
           <h3><span aria-hidden="true">02</span> Use the Blender add-on</h3>
@@ -109,14 +109,5 @@
     <a href="https://know.rendernetwork.com/">Render Network Knowledge Base <span aria-hidden="true">↗</span></a>
     <a href="https://renderfoundation.com/">Render Foundation <span aria-hidden="true">↗</span></a>
   </footer>
-  <script>
-    const playTutorial = document.querySelector(".tutorial-play");
-    playTutorial.hidden = false;
-    playTutorial.addEventListener("click", () => {
-      const player = document.querySelector("#api-video").content.firstElementChild.cloneNode(true);
-      playTutorial.replaceWith(player);
-      player.focus();
-    });
-  </script>
 </body>
 </html>
