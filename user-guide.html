@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <meta name="description" content="Install Render Network Wizard, prepare Blender scenes, submit render jobs, and download approved frames.">
+  <title>User Guide | Render Network Wizard</title>
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="wordmark" href="index.html"><span class="mark" aria-hidden="true"></span> Render Network Wizard</a>
+    <a href="index.html">Download page <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="wrap handbook" id="main" tabindex="-1">
+    <div class="guide-hero">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Render Network Wizard / Blender</p>
+        <h1>User <em>guide</em></h1>
+        <p class="intro">Package scenes, submit renders, and download approved frames without leaving Blender.</p>
+      </div>
+      <div class="atomic" aria-hidden="true">
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span>
+        <span class="nucleus"></span>
+        <span class="electron electron-one"></span><span class="electron electron-two"></span><span class="electron electron-three"></span>
+      </div>
+    </div>
+    <div class="guide-layout">
+      <nav class="guide-nav" aria-label="On this page"><p class="eyebrow">On this page</p>
+        <a href="#install-and-connect">Install and connect</a>
+        <a href="#uninstall">Uninstall</a>
+        <a href="#package-and-upload">Package and upload</a>
+        <a href="#review-and-submit">Review and submit</a>
+        <a href="#find-and-download-a-job">Find and download a job</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </nav>
+      <article class="guide-copy">
+        <section id="install-and-connect" tabindex="-1"><h2>Install and connect</h2>
+<ol><li>In Blender 4.5 or later, open <strong>Edit → Preferences → Add-ons</strong>. From the top-right menu, choose <strong>Install from Disk…</strong> and select the extension ZIP. Enable <strong>Render Network Wizard</strong> if needed.</li><li>Expand <strong>Render Network Wizard</strong> in <strong>Add-ons</strong>. Enter your Render Network API key and click <strong>Save API Key</strong>. Use <strong>Open Render Network</strong> in Preferences to open the website in your default browser. A masked indicator confirms that a key is saved. To change it, enter a new value in <strong>Replacement API Key</strong> and click <strong>Replace API Key</strong>.</li><li>Set the folders below, then save Blender Preferences if automatic preference saving is off.</li><li>Open the <strong>Render Wizard</strong> sidebar and click <strong>Connect to Network</strong>. The account name and available RNDR Credits appear above <strong>Select Section</strong>. This button also refreshes the recent scene and job lists.</li></ol>
+<dl class="reference"><div><dt><strong>Default Package Folder</strong></dt><dd>Where scene ZIPs are kept. If blank, the add-on creates <code>Documents/Render Wizard/Packages</code> under your home folder as needed.</dd></div><div><dt><strong>Default Download Folder</strong></dt><dd>An existing folder for rendered files. A <strong>Folder Override</strong> takes precedence.</dd></div></dl>
+<p>In Preferences, <strong>Approval and Downloads</strong> lets you set <strong>Default Auto-Approve Frames</strong> and <strong>Default Auto-Download Frames</strong>. Both default to off. Explicit choices in a scene’s render form override these defaults for that scene during the current session.</p>
+<p>On Windows, an installed extension encrypts the saved API key for your Windows account. Blender’s native uninstall removes the extension’s key file. The development loader and other platforms keep the key in memory for the current session.</p>
+<p><strong>Working from source?</strong> Open <code>reload_b3d_wizard.py</code> from the project folder in Blender’s <strong>Text Editor</strong> and click <strong>Run Script</strong>. The panel appears in the same place. Look for <strong>Render Network Wizard</strong> in <strong>Preferences → Add-ons</strong> to find the development settings. Development folder settings survive source reloads and reset when Blender closes.</p>
+</section>
+<section id="uninstall" tabindex="-1"><h2>Uninstall</h2>
+<p>In <strong>Edit → Preferences → Add-ons</strong>, expand <strong>Render Network Wizard</strong>, click <strong>Uninstall</strong>, and confirm. Blender disables and removes that installed extension, including its saved key. A separate token file or environment variable you configured remains under your control. If you use the development loader, close Blender to end the source-loaded session.</p>
+</section>
+<section id="package-and-upload" tabindex="-1"><h2>Package and upload</h2>
+<p>In <strong>Select Section</strong>, choose <strong>Upload &amp; Render</strong>. Check the open scene’s frame range, FPS, resolution, and samples where shown. Packaging uses a disposable copy of the scene. The original file and asset paths remain unchanged.</p>
+<p>Click <strong>Scene Diagnostics</strong> for a local check before uploading. It checks a disposable copy and shows embedded resources, staged linked libraries, external files such as image sequences, UDIMs, VDBs, Alembic sequences, USD layers and assets, and supported simulation caches. Missing paths block packaging. For the full list, open the add-on’s Preferences.</p>
+<p><strong>Scene Python blocks packaging.</strong> Remove Python Text Editor blocks and external script references from a copy intended for rendering. This includes development scripts still open as Text datablocks. Closing the editor alone keeps the datablock. For drivers that need Python, bake the result to keyframes or rewrite the driver as a simple Blender expression. If the report names a linked library, fix that file or create a render-safe copy of it.</p>
+<p>Bake simulation caches before packaging. For fluid and smoke, use <strong>Modular</strong> or <strong>All</strong>. The wizard can offer to check the last saved file if taking a snapshot of the current scene could write live caches. Unsaved edits are excluded when you choose that option. Text notes that look like asset paths are shown as hints. Review them separately because their references are not rewritten.</p>
+<p>Click <strong>Package and Upload</strong>. Follow the packaging, upload, and processing status in <strong>Prepare Scene</strong>. The ZIP has a unique filename and remains on disk even if the upload fails. Inside it, the main <code>.blend</code> keeps its original filename. External files appear in folders such as <code>VDB/</code>, <code>Sequence/</code>, and <code>Libraries/</code>. Keep the whole folder structure when extracting the archive. Look for <strong>Saved Scene ZIP</strong> in <strong>Prepare Scene</strong> or in the add-on’s Preferences.</p>
+</section>
+<section id="review-and-submit" tabindex="-1"><h2>Review and submit</h2>
+<p>When the uploaded scene is <strong>Ready</strong>, one form shows <strong>Scene and Advanced Settings</strong>, <strong>Render Settings</strong>, and <strong>Submit Render</strong>. <strong>Prepare Scene</strong> collapses below it. Reopen it when you want to package another scene.</p>
+<ul><li>Confirm the Blender scene, width, height, FPS, and samples. Then check <strong>Frames</strong>, <strong>Engine version</strong>, <strong>Render tier</strong>, <strong>Format</strong>, and <strong>Bit Depth</strong>. PNG offers 8 or 16 bits. OpenEXR offers 16 or 32 bits, with <strong>Compression</strong> and <strong>Multilayer</strong> under <strong>OpenEXR Options</strong>. For a one-frame test, enter a single number such as <code>1</code>. The API can assign Economy to Blender jobs without a render plugin.</li><li>Under <strong>Approval and Downloads</strong>, <strong>Auto-approve frames</strong> and <strong>Auto-download</strong> initially follow Preferences, and you can change them for this scene. To download automatically, enable both and set a destination. Otherwise, approve frames in the Render Network portal when needed.</li><li>Click <strong>Submit Render</strong> and confirm. Submission may spend RNDR Credits. <strong>Tracked Render</strong> shows progress and provides <strong>Open Job in Browser</strong>. Keep Blender open for automatic download.</li></ul>
+</section>
+<section id="find-and-download-a-job" tabindex="-1"><h2>Find and download a job</h2>
+<ol><li>Choose <strong>Scenes &amp; Jobs</strong> under <strong>Select Section</strong>. Click <strong>Connect to Network</strong> if the lists need refreshing.</li><li>Select a row under <strong>Recent Jobs</strong> and click <strong>Inspect Selected Job</strong>. Check the status and thumbnail when available. <strong>Open Job in Browser</strong> opens that specific job in your default browser.</li><li>When approved frames are available, click <strong>Download Frames</strong>. Use <strong>Folder Override</strong> if needed. The add-on creates a new subfolder for the files.</li><li>To reuse an existing upload, select it under <strong>Recent Scenes</strong> and click <strong>Inspect Selected Scene</strong>. A ready Blender scene opens in <strong>Upload &amp; Render</strong>. If processing is still underway when the add-on stops waiting, check the scene again from this list.</li></ol>
+</section>
+<section id="troubleshooting" tabindex="-1"><h2>Troubleshooting</h2>
+<dl class="reference"><div><dt>Online access is blocked</dt><dd>Enable <strong>Allow Online Access</strong> in Blender’s Preferences and reconnect.</dd></div><div><dt>The account doesn’t load</dt><dd>Check that the key is saved and has access to the account, scenes, and jobs. A saved API key is enough for normal use.</dd></div><div><dt>Packaging stops on dependencies</dt><dd>Open the add-on’s Preferences and read the listed paths. Relink missing files or bake unsupported caches, then rerun Scene Diagnostics. Check sequence and simulation-cache frame ranges against the frames you expect to render, even if Diagnostics reports the package is portable.</dd></div><div><dt>The report lists a packed library</dt><dd>Unpack the library in a working copy, then rerun Scene Diagnostics so its contents can be checked.</dd></div><div><dt>Upload failed after packaging</dt><dd>Look for <strong>Saved Scene ZIP</strong>. The completed archive remains in the package folder. Use <strong>Connect to Network</strong> and inspect the scene if Render Network already created it.</dd></div><div><dt><strong>Download Frames</strong> is missing</dt><dd>Inspect the job again and check in the portal that it has approved frames and has not expired. Verify the destination folder before downloading.</dd></div><div><dt>Auto-download keeps waiting</dt><dd>Open the job in the browser and check whether downloads are still available. If Blender reports that it saved your files, open a frame locally to confirm it is readable.</dd></div></dl>
+<p><a href="../docs/DEVELOPER_GUIDE.md">Developer guide</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><a href="index.html">Back to download page</a><a href="https://rndr.x.io/">Open Render Network <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
