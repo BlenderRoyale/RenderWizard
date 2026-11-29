@@ -1,5 +1,7 @@
 # Render Network Wizard User Guide
 
+**Beta v1**
+
 Render Network Wizard uploads a Blender scene to Render Network, submits render jobs, and downloads approved frames. Open it from **3D Viewport → N → Render Wizard**.
 
 ## Install and connect

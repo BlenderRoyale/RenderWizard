@@ -1,8 +1,10 @@
 # Render Network Wizard
 
+**Beta v1** · Blender extension version `1.0.0-beta.1`
+
 An unofficial, community-built Blender add-on for sending Cycles scenes to the Render Network for GPU rendering. Package your scene and its assets, check your render settings, submit a job, and download approved frames from Blender.
 
-[Visit the website](https://blenderroyale.github.io/RenderWizard/) · [Download the Blender add-on](downloads/b3d_wizard-0.1.8.zip) · [Read the user guide](https://blenderroyale.github.io/RenderWizard/user-guide.html) · [Report an issue](https://github.com/BlenderRoyale/RenderWizard/issues)
+[Visit the website](https://blenderroyale.github.io/RenderWizard/) · [Download the Blender add-on](b3d_wizard-1.0.0-beta.1.zip) · [Read the user guide](https://blenderroyale.github.io/RenderWizard/user-guide.html) · [Report an issue](https://github.com/BlenderRoyale/RenderWizard/issues)
 
 ## What it does
 
@@ -25,7 +27,7 @@ You'll need **Blender 4.5 or later**, a Render Network account, and a [Render Ne
 
 ## Inside the add-on
 
-The [installable ZIP](downloads/b3d_wizard-0.1.8.zip) contains these files at its root.
+The [installable ZIP](b3d_wizard-1.0.0-beta.1.zip) contains these files at its root.
 
 | File | What it does |
 | --- | --- |

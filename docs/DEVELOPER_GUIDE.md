@@ -38,7 +38,7 @@ blender --background --factory-startup --offline-mode --python-exit-code 7 --pyt
 $outputDir = Join-Path $env:TEMP "render-wizard-build"
 New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 blender --factory-startup --command extension build --source-dir b3d_wizard --output-dir $outputDir
-blender --factory-startup --command extension validate (Join-Path $outputDir "b3d_wizard-0.1.8.zip")
+blender --factory-startup --command extension validate (Join-Path $outputDir "b3d_wizard-1.0.0-beta.1.zip")
 ```
 
 For a UI pass, check both source loading and installation in an isolated profile. In **Upload & Render**, check the local scene view, an in-progress upload, and the ready form. Test the existing output presets through the new **Format** and **Bit Depth** controls. PNG should omit EXR-only fields. OpenEXR should serialize `compression` and `multilayered`. In **Scenes & Jobs**, check job inspection, thumbnail fallback, and download readiness. Run worker checks with a dummy key and mocked HTTP for failed uploads and downloads. Confirm that the local ZIP survives a failed request. Check diagnostic redaction with dummy credentials and signed URLs in both success and error responses. A live submission can spend credits and should be an explicit test.
