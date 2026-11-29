@@ -298,3 +298,14 @@ footer > span { color: var(--muted); }
   height: auto;
   filter: brightness(0) invert(1);
 }
+
+.community-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--acid);
+  font-weight: 600;
+}
+.community-github:focus-visible { outline-color: var(--acid); }
