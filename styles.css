@@ -21,6 +21,7 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 .wrap { width: min(1120px, calc(100% - clamp(36px, 10vw, 144px))); margin-inline: auto; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px clamp(18px, 5vw, 76px); border-bottom: 1px solid var(--line); font-size: 13px; }
 .topbar a { text-decoration: none; }
+.topbar-nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 28px); }
 .topbar a:hover, footer a:hover { color: var(--green); text-decoration: underline; }
 .wordmark { display: flex; align-items: center; gap: 10px; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .045em; }
 .mark { position: relative; width: 28px; height: 28px; flex: none; border-radius: 50%; background: radial-gradient(circle, var(--acid) 0 3px, var(--ink) 3.5px); }
@@ -184,14 +185,14 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 20px 32p
 footer > span { color: var(--muted); }
 
 @media (max-width: 660px) {
-  .topbar > a, footer a, .closing-actions a, .guide-nav a,
+  .topbar-nav a, footer a, .closing-actions a, .guide-nav a,
   .tutorial-media > a, .tutorial-guide, .download {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
   }
   .guide-nav a { display: flex; }
-  .topbar > a:last-child, .tutorial-guide, footer a { gap: 4px; }
+  .topbar-nav a, .tutorial-guide, footer a { gap: 4px; }
   footer { column-gap: 24px; row-gap: 2px; }
 }
 
@@ -319,3 +320,4 @@ footer > span { color: var(--muted); }
   height: 100%;
   object-fit: contain;
 }
+
