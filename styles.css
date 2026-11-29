@@ -309,3 +309,31 @@ footer > span { color: var(--muted); }
   font-weight: 600;
 }
 .community-github:focus-visible { outline-color: var(--acid); }
+
+.tutorial-play:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  background: var(--green);
+  color: var(--ink);
+  cursor: pointer;
+}
+.tutorial-play span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--acid);
+}
+.tutorial-play span::after {
+  content: "";
+  margin-left: 4px;
+  border: 10px solid transparent;
+  border-right: 0;
+  border-left: 16px solid currentColor;
+}
+.tutorial-play:hover span { background: var(--paper); }
+.tutorial-play:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
