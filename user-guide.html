@@ -35,6 +35,7 @@
         <a href="#review-and-submit">Review and submit</a>
         <a href="#find-and-download-a-job">Find and download a job</a>
         <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#blender-and-network-quirks">Blender and network quirks</a>
       </nav>
       <article class="guide-copy">
         <section id="install-and-connect" tabindex="-1"><h2>Install and connect</h2>
@@ -63,7 +64,9 @@
 </section>
 <section id="troubleshooting" tabindex="-1"><h2>Troubleshooting</h2>
 <dl class="reference"><div><dt>Online access is blocked</dt><dd>Enable <strong>Allow Online Access</strong> in Blender’s Preferences and reconnect.</dd></div><div><dt>The account doesn’t load</dt><dd>Check that the key is saved and has access to the account, scenes, and jobs. A saved API key is enough for normal use.</dd></div><div><dt>Packaging stops on dependencies</dt><dd>Open the add-on’s Preferences and read the listed paths. Relink missing files or bake unsupported caches, then rerun Scene Diagnostics. Check sequence and simulation-cache frame ranges against the frames you expect to render, even if Diagnostics reports the package is portable.</dd></div><div><dt>The report lists a packed library</dt><dd>Unpack the library in a working copy, then rerun Scene Diagnostics so its contents can be checked.</dd></div><div><dt>Upload failed after packaging</dt><dd>Look for <strong>Saved Scene ZIP</strong>. The completed archive remains in the package folder. Use <strong>Connect to Network</strong> and inspect the scene if Render Network already created it.</dd></div><div><dt><strong>Download Frames</strong> is missing</dt><dd>Inspect the job again and check in the portal that it has approved frames and has not expired. Verify the destination folder before downloading.</dd></div><div><dt>Auto-download keeps waiting</dt><dd>Open the job in the browser and check whether downloads are still available. If Blender reports that it saved your files, open a frame locally to confirm it is readable.</dd></div></dl>
-<p><a href="docs/DEVELOPER_GUIDE.md">Developer guide</a></p>
+</section>
+<section id="blender-and-network-quirks" tabindex="-1"><h2>Blender and Render Network quirks</h2>
+<dl class="reference"><div><dt>External files need to travel with the scene</dt><dd>A <code>.blend</code> file can refer to files outside itself. Check that VDB and image sequences, movies, audio, linked libraries, and other external assets are available to the package. Run Scene Diagnostics, resolve missing paths, and keep the package’s folder structure intact.</dd></div><div><dt>Bake physics simulations or include their caches</dt><dd>Cloth, fluid, and other physics simulations need their results baked before packaging, or their cache files must be included in the package’s folder structure. Check that each cache covers the full frame range you plan to render.</dd></div><div><dt>Python scripts are not supported on render nodes</dt><dd>Remove Python Text Editor blocks and external Python script references from the render copy. The package check blocks scenes containing these scripts; closing the Text Editor does not remove its stored text block.</dd></div><div><dt>Bake procedural results for reliable renders</dt><dd>Bake simulations and any driver or expression results that depend on Python or local scene state to keyframes or supported caches before packaging. Check that cache and sequence frame ranges cover every frame you plan to render.</dd></div><div><dt>Use simple names for scenes, view layers, and simulations</dt><dd>Avoid spaces in scene names, view layer names, and simulation or cache names. Use underscores instead, for example <code>Hero_Scene</code> or <code>Smoke_Sim</code>, to reduce naming issues when packaging and rendering across the network.</dd></div><div><dt>Render Network nodes render from the uploaded scene package</dt><dd>Each render node receives the packaged Blender scene and its included assets. It cannot access files or scripts that exist only on your computer, so review the package contents and asset paths, then test a frame before submitting the full range.</dd></div></dl>
 </section>
       </article>
     </div>
@@ -71,3 +74,4 @@
   <footer class="wrap"><a href="index.html">Back to download page</a><a href="https://rndr.x.io/">Open Render Network <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
+
