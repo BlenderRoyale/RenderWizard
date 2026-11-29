@@ -175,7 +175,7 @@ footer { display: flex; flex-wrap: wrap; gap: 12px 28px; padding-block: 20px 32p
 @media (max-width: 660px) { .tutorial-list { grid-template-columns: 1fr; } }
 
 .tutorial-media { display: grid; gap: 7px; }
-.tutorial-media iframe, .tutorial-media video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--ink); }
+.tutorial-media iframe, .tutorial-video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--ink); }
 .tutorial-media a { justify-self: start; font-size: 13px; }
 .tutorial-status strong { color: var(--green); }
 
@@ -309,3 +309,13 @@ footer > span { color: var(--muted); }
   font-weight: 600;
 }
 .community-github:focus-visible { outline-color: var(--acid); }
+
+.tutorial-video-frame { position: relative; overflow: hidden; }
+.tutorial-video-frame video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
