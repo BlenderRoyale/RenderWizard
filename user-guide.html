@@ -38,7 +38,6 @@
         <a href="#blender-and-network-quirks">Blender and network quirks</a>
       </nav>
       <article class="guide-copy">
-        <img src="assets/pref.png" width="1424" height="1104" loading="lazy" style="display:block;max-width:100%;height:auto;margin-bottom:24px" alt="Render Network Wizard preferences in Blender, showing account settings, default folders, approval options, and the Uninstall button.">
         <section id="install-and-connect" tabindex="-1"><h2>Install and connect</h2>
 <ol><li>In Blender 4.5 or later, open <strong>Edit → Preferences → Add-ons</strong>. From the top-right menu, choose <strong>Install from Disk…</strong> and select the extension ZIP. Enable <strong>Render Network Wizard</strong> if needed.</li><li>Expand <strong>Render Network Wizard</strong> in <strong>Add-ons</strong>. Enter your Render Network API key and click <strong>Save API Key</strong>. Use <strong>Open Render Network</strong> in Preferences to open the website in your default browser. A masked indicator confirms that a key is saved. To change it, enter a new value in <strong>Replacement API Key</strong> and click <strong>Replace API Key</strong>.</li><li>Set the folders below, then save Blender Preferences if automatic preference saving is off.</li><li>Open the <strong>Render Wizard</strong> sidebar and click <strong>Connect to Network</strong>. The account name and available RNDR Credits appear above <strong>Select Section</strong>. This button also refreshes the recent scene and job lists.</li></ol>
 <dl class="reference"><div><dt><strong>Default Package Folder</strong></dt><dd>Where scene ZIPs are kept. If blank, the add-on creates <code>Documents/Render Wizard/Packages</code> under your home folder as needed.</dd></div><div><dt><strong>Default Download Folder</strong></dt><dd>An existing folder for rendered files. A <strong>Folder Override</strong> takes precedence.</dd></div></dl>
@@ -48,6 +47,7 @@
 </section>
 <section id="uninstall" tabindex="-1"><h2>Uninstall</h2>
 <p>In <strong>Edit → Preferences → Add-ons</strong>, expand <strong>Render Network Wizard</strong>, click <strong>Uninstall</strong>, and confirm. Blender disables and removes that installed extension, including its saved key. A separate token file or environment variable you configured remains under your control. If you use the development loader, close Blender to end the source-loaded session.</p>
+<img src="assets/pref.png" width="1424" height="1104" loading="lazy" style="display:block;max-width:100%;height:auto;margin-top:18px" alt="Render Network Wizard preferences in Blender, showing account settings, default folders, approval options, and the Uninstall button.">
 </section>
 <section id="package-and-upload" tabindex="-1"><h2>Package and upload</h2>
 <p>In <strong>Select Section</strong>, choose <strong>Upload &amp; Render</strong>. Check the open scene’s frame range, FPS, resolution, and samples where shown. Packaging uses a disposable copy of the scene. The original file and asset paths remain unchanged.</p>
